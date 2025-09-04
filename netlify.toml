@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = []
+
+# Función programada: diaria (cron en UTC)
+[[scheduled.functions]]
+  name = "send-reminders"
+  cron = "0 7 * * *"
